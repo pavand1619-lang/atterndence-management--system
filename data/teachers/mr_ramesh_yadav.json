@@ -1,0 +1,11 @@
+{
+  "id": 12,
+  "name": "Mr. Ramesh Yadav",
+  "email": "ramesh.yadav@school.com",
+  "role": "teacher",
+  "subject": "Physical Education",
+  "password": "Teacher@123",
+  "is_active": true,
+  "created_at": "2026-12-29T04:57:28.928Z",
+  "note": "Change this password after first login."
+}
