@@ -1,4 +1,4 @@
-<h1 align="center">?? Attendance Management System</h1>
+<h1 align="center">🎓 Attendance Management System</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white" />
@@ -15,32 +15,51 @@
 
 ---
 
-## ? Features
+## 🖼️ Application Screenshots
 
-| Role | Capabilities |
-|------|-------------|
-| **Admin** | Create/manage teachers, students, classes � Assign teachers to classes |
-| **Teacher** | Mark daily attendance � Enter/update exam marks � View class summaries |
-| **Student** | View own attendance history & percentage � View exam marks |
+### Login Page
+![Login Page](screenshots/login.png)
 
-- ?? JWT-based authentication with role guards
-- ??? PostgreSQL with parameterised queries (no SQL injection)
-- ?? Individual JSON profile files for every user (`data/students/`, `data/teachers/`, `data/admin/`)
-- ?? Single-server setup � Express serves the frontend statically
-- ?? Interactive API docs via **Swagger UI** at `/api-docs`
-- ?? Docker + Docker Compose for one-command setup
-- ? Integration tests with **Jest + Supertest**
-- ?? CI/CD via **GitHub Actions**
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Teacher Dashboard — Attendance Summary
+![Teacher Dashboard](screenshots/teacher-dashboard.png)
+
+### Student Dashboard — Attendance & Marks Overview
+![Student Dashboard](screenshots/student-dashboard.png)
+
+### Interactive API Docs (Swagger UI)
+![Swagger UI](screenshots/swagger-ui.png)
 
 ---
 
-## ?? Quick Start
+## ✨ Features
 
-### Option A � Docker (recommended)
+| Role | Capabilities |
+|------|-------------|
+| **Admin** | Create/manage teachers, students, classes · Assign teachers to classes |
+| **Teacher** | Mark daily attendance · Enter/update exam marks · View class summaries |
+| **Student** | View own attendance history & percentage · View exam marks |
+
+- 🔐 JWT-based authentication with role guards
+- 🗄️ PostgreSQL with parameterised queries (no SQL injection)
+- 📁 Individual JSON profile files for every user (`data/students/`, `data/teachers/`, `data/admin/`)
+- 🌐 Single-server setup — Express serves the frontend statically
+- 📚 Interactive API docs via **Swagger UI** at `/api-docs`
+- 🐳 Docker + Docker Compose for one-command setup
+- ✅ Integration tests with **Jest + Supertest**
+- 🔄 CI/CD via **GitHub Actions**
+
+---
+
+## 🚀 Quick Start
+
+### Option A — Docker (recommended)
 
 ```bash
-git clone https://github.com/VUday123/attendance-system.git
-cd attendance-system
+git clone https://github.com/pavand1619-lang/atterndence-management--system.git
+cd atterndence-management--system
 
 cp backend/.env.example backend/.env
 # Edit backend/.env and set a strong JWT_SECRET
@@ -52,7 +71,7 @@ App will be available at **http://localhost:5000**
 
 ---
 
-### Option B � Local (Node + PostgreSQL)
+### Option B — Local (Node + PostgreSQL)
 
 #### Prerequisites
 - Node.js v18+
@@ -62,8 +81,8 @@ App will be available at **http://localhost:5000**
 
 ```bash
 # 1. Clone
-git clone https://github.com/VUday123/attendance-system.git
-cd attendance-system/backend
+git clone https://github.com/pavand1619-lang/atterndence-management--system.git
+cd atterndence-management--system/backend
 
 # 2. Install dependencies
 npm install
@@ -78,7 +97,10 @@ psql -U postgres -c "CREATE DATABASE attendance_system;"
 # 5. Seed (creates tables + 1 admin + 15 teachers + 200 students)
 npm run seed
 
-# 6. Start
+# 6. (Optional) Populate sample attendance & marks data
+node db/populateStudentData.js
+
+# 7. Start
 npm start
 ```
 
@@ -86,7 +108,7 @@ Open **http://localhost:5000**
 
 ---
 
-## ?? Default Login Credentials
+## 🔑 Default Login Credentials
 
 | Role | Email | Password |
 |------|-------|----------|
@@ -94,11 +116,11 @@ Open **http://localhost:5000**
 | Teacher | `rajesh.kumar@school.com` | `Teacher@123` |
 | Student | `aarav.agarwal@student.school.com` | `Student@123` |
 
-> ?? Change all passwords immediately after first login.
+> ⚠️ Change all passwords immediately after first login.
 
 ---
 
-## ?? API Documentation
+## 📚 API Documentation
 
 Interactive Swagger UI is available at:
 
@@ -130,54 +152,56 @@ http://localhost:5000/api-docs
 
 ---
 
-## ??? Project Structure
+## 🗂️ Project Structure
 
 ```
-attendance-system/
-+-- backend/
-�   +-- config/
-�   �   +-- db.js              # PostgreSQL pool
-�   +-- db/
-�   �   +-- schema.sql         # Table definitions
-�   �   +-- seed.js            # Seeds 200 students, 15 teachers, 1 admin
-�   +-- middleware/
-�   �   +-- auth.js            # JWT authenticate + authorize
-�   +-- routes/
-�   �   +-- auth.js            # Login, me, change-password
-�   �   +-- admin.js           # User & class management
-�   �   +-- teacher.js         # Attendance & marks
-�   �   +-- student.js         # Student self-service
-�   +-- tests/
-�   �   +-- auth.test.js       # Auth endpoint tests
-�   �   +-- admin.test.js      # Admin endpoint tests
-�   +-- swagger.js             # OpenAPI spec
-�   +-- server.js              # Express app entry point
-�   +-- Dockerfile
-�   +-- .env.example
-�   +-- package.json
-+-- frontend/
-�   +-- index.html             # Login page
-�   +-- admin/                 # Admin dashboard
-�   +-- teacher/               # Teacher dashboard
-�   +-- student/               # Student dashboard
-�   +-- css/style.css
-�   +-- js/api.js
-+-- data/
-�   +-- admin/                 # 1 JSON profile file
-�   +-- teachers/              # 15 JSON profile files
-�   +-- students/              # 200 JSON profile files
-+-- docker-compose.yml
-+-- .github/
-�   +-- workflows/
-�       +-- ci.yml             # GitHub Actions CI
-+-- .gitignore
-+-- SETUP.md
-+-- README.md
+atterndence-management--system/
+├── backend/
+│   ├── config/
+│   │   └── db.js              # PostgreSQL pool
+│   ├── db/
+│   │   ├── schema.sql         # Table definitions
+│   │   ├── seed.js            # Seeds 200 students, 15 teachers, 1 admin
+│   │   └── populateStudentData.js # Generates sample marks & attendance
+│   ├── middleware/
+│   │   └── auth.js            # JWT authenticate + authorize
+│   ├── routes/
+│   │   ├── auth.js            # Login, me, change-password
+│   │   ├── admin.js           # User & class management
+│   │   ├── teacher.js         # Attendance & marks
+│   │   └── student.js         # Student self-service
+│   ├── tests/
+│   │   ├── auth.test.js       # Auth endpoint tests
+│   │   └── admin.test.js      # Admin endpoint tests
+│   ├── swagger.js             # OpenAPI spec
+│   ├── server.js              # Express app entry point
+│   ├── Dockerfile
+│   ├── .env.example
+│   └── package.json
+├── frontend/
+│   ├── index.html             # Login page
+│   ├── admin/                 # Admin dashboard
+│   ├── teacher/               # Teacher dashboard
+│   ├── student/               # Student dashboard
+│   ├── css/style.css
+│   └── js/api.js
+├── screenshots/               # Application preview images
+├── data/
+│   ├── admin/                 # 1 JSON profile file
+│   ├── teachers/              # 15 JSON profile files
+│   └── students/              # 200 JSON profile files
+├── docker-compose.yml
+├── .github/
+│   └── workflows/
+│       └── ci.yml             # GitHub Actions CI
+├── .gitignore
+├── SETUP.md
+└── README.md
 ```
 
 ---
 
-## ?? Docker
+## 🐳 Docker
 
 ```bash
 # Build and start everything (app + postgres)
@@ -192,7 +216,7 @@ docker compose down -v
 
 ---
 
-## ? Tests
+## ✅ Tests
 
 ```bash
 cd backend
@@ -200,14 +224,14 @@ npm test
 ```
 
 Tests cover:
-- `POST /api/auth/login` � valid login, wrong password, inactive user
-- `GET /api/auth/me` � authenticated, unauthenticated
-- `POST /api/admin/users` � create user, duplicate email
-- `GET /api/admin/classes` � list classes
+- `POST /api/auth/login` — valid login, wrong password, inactive user
+- `GET /api/auth/me` — authenticated, unauthenticated
+- `POST /api/admin/users` — create user, duplicate email
+- `GET /api/admin/classes` — list classes
 
 ---
 
-## ?? CI/CD
+## 🔄 CI/CD
 
 GitHub Actions runs on every push and pull request to `main`:
 
@@ -220,16 +244,16 @@ See `.github/workflows/ci.yml`
 
 ---
 
-## ?? Security Notes
+## 🔒 Security Notes
 
 - Passwords hashed with **bcrypt** (10 rounds)
 - JWT tokens expire after **8 hours**
 - SQL injection prevented via **parameterised queries**
-- `.env` is git-ignored � never committed
+- `.env` is git-ignored — never committed
 - Role-based middleware on every protected route
 
 ---
 
-## ?? License
+## 📄 License
 
 MIT
